@@ -21,9 +21,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const storedTasks = localStorage.getItem(STORAGE_KEY);
 
     if (storedTasks) {
-      const tasks = JSON.parse(storedTasks);
-
+      const tasks = localStorage.JSON.parse(storedTasks);
       tasks.forEach((task) => {});
+      // :(
     }
   }
 
