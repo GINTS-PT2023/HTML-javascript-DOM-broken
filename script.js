@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const taskInput = document.getElementById("taskInput");
   const addTaskButton = document.getElementById("addTaskButton");
   const STORAGE_KEY = "todoTasks";
+  const taskListContainer = document.getElementById("taskList");
 
   function saveTasks() {
     let tasks = [];
@@ -22,9 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (storedTasks) {
       const tasks = JSON.parse(storedTasks);
 
-      tasks.forEach(function (task) {
-        console.log(task);
-      });
+      tasks.forEach((task) => {});
     }
   }
 
@@ -74,6 +73,8 @@ document.addEventListener("DOMContentLoaded", function () {
     taskInput.value = "";
     taskInput.focus();
   }
+
+  addTaskButton.addEventListener("click", addTask);
 
   taskInput.addEventListener("keypress", function (event) {
     if (event.key === "Enter") {
